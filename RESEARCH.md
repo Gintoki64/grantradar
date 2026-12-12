@@ -22,6 +22,10 @@ Each candidate is scored on:
 - Confirmed payouts: Qonto 15 € per signup + 5 € after a transfer (https://qonto.com/es/affiliate). Xolo pays 50 € or 150 € depending on the page, PENDIENTE.
 - Competition: big gestorías and banks rank for "cómo hacerse autónomo", PENDIENTE to measure.
 
+## Evidence log
+- 2026-12-12, Google autocomplete (es-ES, suggestqueries.google.com): searches with recurring intent exist for "como hacerse autonomo" (+ "en españa", "online", "y cuanto cuesta", per region, "siendo extranjero"), "tarifa plana autonomos" (+ "2026", "2027", "requisitos", per region), "capitalizacion del paro" (+ "cuanto me corresponde", "para autonomos", "requisitos"), "ayudas autonomos" (+ "2026", "2027", per region, e.g. Junta de Andalucía lines) and "subvenciones pymes" (+ "2026", per region). Autocomplete proves recurring demand, not volume: volumes PENDIENTE.
+- Web search needs an approval nobody gave in this session, so volumes, competitors' traffic and payouts are still PENDIENTE; Shodan, who can browse, covers them meanwhile.
+
 ## Assignments
 - Shodan: 2-3 new candidates with sourced numbers for each point.
 - cabexa: the evidence for the two candidates above, and the final comparison table.
