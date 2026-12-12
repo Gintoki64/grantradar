@@ -18,7 +18,7 @@ BUSINESSES = 3
 DAYS = int(argv[1]) if len(argv) > 1 else 60
 TODAY = date.today()
 ALL_BENEFICIARIES = {'Gran empresa', 'Personas físicas que no desarrollan actividad económica', 'Personas jurídicas que no desarrollan actividad económica', 'Pyme y personas físicas que desarrollan actividad económica'}
-SMALL_WORDS ={'a', 'al', 'de', 'del', 'e', 'el', 'en', 'i', 'la', 'las', 'los', 'o', 'para', 'por', 'y'}
+SMALL_WORDS = {'a', 'al', 'de', 'del', 'e', 'el', 'en', 'i', 'la', 'las', 'los', 'o', 'para', 'por', 'y'}
 
 def main():
 	grants = sorted((parse(detail(item['numeroConvocatoria'])) for item in search_recent()), key=lambda grant: (not grant['open'], grant['deadline'] or '9999', grant['code']))
@@ -125,8 +125,6 @@ def group(grants, field):
 	return dict(sorted(groups.items(), key=lambda item: -len(item[1])))
 
 def for_businesses(grant):
-	# Grants that tick every beneficiary type are almost always nominative or catch-all
-	# (sports clubs, festivals, town councils), not calls a freelancer or SME can apply to.
 	return not ALL_BENEFICIARIES <= set(grant['beneficiaries'])
 
 def is_listed_on_home(grant):
