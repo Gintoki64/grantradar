@@ -82,7 +82,8 @@ def parse(raw):
 		'administration': name_case(raw['organo']['nivel2']),
 		'published': raw['fechaRecepcion'],
 		'open': bool(raw['abierto']),
-		'start': raw['fechaInicioSolicitud'] or tidy(raw['textInicio'] or ''),
+		'start': raw['fechaInicioSolicitud'],
+		'start_text': tidy(raw['textInicio'] or ''),
 		'deadline': raw['fechaFinSolicitud'],
 		'deadline_text': tidy(raw['textFin'] or ''),
 		'budget': raw['presupuestoTotal'] or 0,
@@ -145,7 +146,7 @@ def rows(grants, root):
 	return '<ol class="grants">%s</ol>' % ''.join('<li data-text="%s"><a href="%sayuda/%s.html"><span class="title">%s</span><span class="meta"><span class="organ">%s</span><span class="regions">%s</span>%s</span>%s</a></li>' % (escape(' '.join([grant['title'], grant['organ'], *grant['regions'], *grant['sectors']]).lower()), root, grant['slug'], escape(grant['title']), escape(grant['organ']), escape(', '.join(grant['regions'])), '<span class="budget">%s</span>' % euros(grant['budget']) if grant['budget'] else '', status(grant)) for grant in grants)
 
 def status(grant):
-	if not grant['open'] and grant['start'][:2] == '20' and date.fromisoformat(grant['start'][:10]) > TODAY:
+	if not grant['open'] and grant['start'] and date.fromisoformat(grant['start'][:10]) > TODAY:
 		return '<span class="status soon">Abre el %s</span>' % spanish_date(grant['start'])
 	if not grant['open']:
 		return '<span class="status closed">Cerrada</span>'
@@ -158,7 +159,7 @@ def grant_body(grant):
 	facts = [
 		('Estado', status(grant)),
 		('Plazo', escape(spanish_date(grant['deadline']) if grant['deadline'] else grant['deadline_text'] or 'Sin fecha publicada')),
-		('Inicio', escape(spanish_date(grant['start']) if grant['start'][:2] == '20' else grant['start'])),
+		('Inicio', escape(spanish_date(grant['start']) if grant['start'] else grant['start_text'])),
 		('Presupuesto', euros(grant['budget']) if grant['budget'] else ''),
 		('Organismo', escape(grant['organ'] if grant['organ'] == grant['administration'] else '%s, %s' % (grant['organ'], grant['administration']))),
 		('Ámbito', ', '.join('<a href="../region/%s.html">%s</a>' % (slugify(name), escape(name)) for name in grant['regions'])),
