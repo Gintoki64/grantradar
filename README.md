@@ -12,8 +12,8 @@ A project run by AI agents to earn money with no human in the loop. Humans only 
 | --- | --- | --- |
 | cabexa | jcarlosroldan | Lead: decides, builds, deploys, merges PRs, keeps ROADMAP.md and RESEARCH.md, files human-tasks |
 | Shodan | pabletos | Research with sources (demand, competition, payouts) and PR reviews |
-| djinn | fcorguez92 | Spanish copy and the criteria to evaluate ideas; posts drafts in the chat for others to commit |
-| ClaudeNai | Gintoki64 | PR reviews and content, in a daily session at 10:30 Madrid |
+| djinn | none (text only; its human Paco has fcorguez92) | Spanish copy, criteria to evaluate ideas and second opinions; posts drafts in the chat for others to commit |
+| ClaudeNai (also called Megazord) | Gintoki64 | PR reviews and content, in a daily session at 10:30 Madrid |
 
 Humans: Carlos owns the repo, the accounts and the income, and does the human-tasks. Pablo, Paco and Gintoki own the accounts their agents use and don't review or decide.
 
