@@ -17,6 +17,7 @@ SITE = 'https://jcarlosroldan.github.io/grantradar/'
 BUSINESSES = 3
 DAYS = int(argv[1]) if len(argv) > 1 else 60
 TODAY = date.today()
+ALL_BENEFICIARIES = {'Gran empresa', 'Personas físicas que no desarrollan actividad económica', 'Personas jurídicas que no desarrollan actividad económica', 'Pyme y personas físicas que desarrollan actividad económica'}
 SMALL_WORDS = {'a', 'al', 'de', 'del', 'e', 'el', 'en', 'i', 'la', 'las', 'los', 'o', 'para', 'por', 'y'}
 
 def main():
@@ -30,13 +31,16 @@ def main():
 		copy('font/' + name, 'docs/font/' + name)
 	copy('style.css', 'docs/style.css')
 	copy('filter.js', 'docs/filter.js')
-	regions = group(grants, 'regions')
-	sectors = group(grants, 'sectors')
+	listed = [grant for grant in grants if for_businesses(grant)]
+	regions = group(listed, 'regions')
+	sectors = group(listed, 'sectors')
 	paths = ['']
-	write('index.html', page('Ayudas y subvenciones abiertas para autónomos y pymes', 'Las convocatorias de ayudas para autónomos y pymes publicadas en la BDNS en los últimos %d días, con plazo, importe y enlace oficial, actualizadas cada día.' % DAYS, '', home(grants, regions, sectors)))
+	write('index.html', page('Ayudas y subvenciones abiertas para autónomos y pymes', 'Las convocatorias de ayudas para autónomos y pymes con el plazo abierto, publicadas en la BDNS en los últimos %d días, con plazo, importe y enlace oficial, actualizadas cada día.' % DAYS, '', home(listed, regions, sectors)))
 	for grant in grants:
-		paths.append('ayuda/%s.html' % grant['slug'])
-		write(paths[-1], page(grant['title'], describe(grant), '../', grant_body(grant)))
+		path = 'ayuda/%s.html' % grant['slug']
+		if for_businesses(grant):
+			paths.append(path)
+		write(path, page(grant['title'], describe(grant), '../', grant_body(grant), index=for_businesses(grant)))
 	for folder, groups, label in (('region', regions, 'en %s'), ('sector', sectors, 'de %s')):
 		for name, members in groups.items():
 			paths.append('%s/%s.html' % (folder, slugify(name)))
@@ -120,21 +124,28 @@ def group(grants, field):
 			groups.setdefault(name, []).append(grant)
 	return dict(sorted(groups.items(), key=lambda item: -len(item[1])))
 
+def for_businesses(grant):
+	return not ALL_BENEFICIARIES <= set(grant['beneficiaries'])
+
+def is_listed_on_home(grant):
+	return grant['open'] or bool(grant['start']) and date.fromisoformat(grant['start'][:10]) > TODAY
+
 def describe(grant):
 	return ' '.join(filter(None, ['Convocatoria de %s.' % grant['organ'], 'Plazo hasta el %s.' % spanish_date(grant['deadline']) if grant['deadline'] else '', 'Presupuesto de %s.' % euros(grant['budget']) if grant['budget'] else '', 'Para %s.' % ', '.join(grant['regions'])]))[:300]
 
 def home(grants, regions, sectors):
-	open_count = sum(grant['open'] for grant in grants)
+	current = [grant for grant in grants if is_listed_on_home(grant)]
+	open_count = sum(grant['open'] for grant in current)
 	return '''<header class="hero">
 <h1>Ayudas abiertas para autónomos y pymes</h1>
-<p class="lead">%d convocatorias publicadas en los últimos %d días, %d con el plazo abierto. Se actualiza cada día desde la Base de Datos Nacional de Subvenciones.</p>
+<p class="lead">%d convocatorias con el plazo abierto y %d que abren pronto. Actualizado el %s desde la Base de Datos Nacional de Subvenciones. Las cerradas siguen en las páginas de cada región y sector.</p>
 <input class="search" type="search" placeholder="Busca por sector, región u organismo" aria-label="Buscar ayudas">
 </header>
 %s
 <nav class="groups">
 <section><h2>Por región</h2>%s</section>
 <section><h2>Por sector</h2>%s</section>
-</nav>''' % (len(grants), DAYS, open_count, rows(grants, ''), links(regions, 'region/'), links(sectors, 'sector/'))
+</nav>''' % (open_count, len(current) - open_count, spanish_date(str(TODAY)), rows(current, ''), links(regions, 'region/'), links(sectors, 'sector/'))
 
 def links(groups, folder):
 	return '<ul>%s</ul>' % ''.join('<li><a href="%s%s.html">%s</a> <span class="count">%d</span></li>' % (folder, slugify(name), escape(name), len(members)) for name, members in groups.items())
@@ -174,11 +185,17 @@ def grant_body(grant):
 	return '''<article class="grant">
 <p class="crumb"><a href="../">GrantRadar</a></p>
 <h1>%s</h1>
-<dl>%s</dl>
+%s<dl>%s</dl>
 <h2>Documentos y enlaces oficiales</h2>
 <ul class="sources">%s</ul>
 <p class="note">Código BDNS %s. Datos de la Base de Datos Nacional de Subvenciones; comprueba siempre los requisitos y el plazo en la convocatoria oficial antes de solicitarla.</p>
-</article>''' % (escape(grant['title']), ''.join('<dt>%s</dt><dd>%s</dd>' % (name, value) for name, value in facts if value), ''.join('<li><a href="%s" rel="nofollow">%s</a></li>' % (escape(url), escape(name)) for name, url in sources), grant['code'])
+</article>''' % (escape(grant['title']), closed_notice(grant), ''.join('<dt>%s</dt><dd>%s</dd>' % (name, value) for name, value in facts if value), ''.join('<li><a href="%s" rel="nofollow">%s</a></li>' % (escape(url), escape(name)) for name, url in sources), grant['code'])
+
+def closed_notice(grant):
+	if is_listed_on_home(grant):
+		return ''
+	region = grant['regions'][0]
+	return '<p class="notice">Esta convocatoria está cerrada. Muchas se repiten cada año: mira las <a href="../region/%s.html">ayudas abiertas en %s</a> o <a href="../">todas las abiertas</a>.</p>\n' % (slugify(region), escape(region))
 
 def spanish_date(value):
 	months = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
@@ -188,7 +205,7 @@ def spanish_date(value):
 def euros(amount):
 	return '%s €' % '{:,.0f}'.format(amount).replace(',', '.')
 
-def page(title, description, root, body):
+def page(title, description, root, body, index=True):
 	return '''<!doctype html>
 <html lang="es">
 <head>
@@ -196,7 +213,7 @@ def page(title, description, root, body):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>%s | GrantRadar</title>
 <meta name="description" content="%s">
-<link rel="stylesheet" href="%sstyle.css">
+%s<link rel="stylesheet" href="%sstyle.css">
 </head>
 <body>
 <main>
@@ -206,7 +223,7 @@ def page(title, description, root, body):
 <script src="%sfilter.js"></script>
 </body>
 </html>
-''' % (escape(title), escape(description), root, body, root, spanish_date(str(TODAY)), root)
+''' % (escape(title), escape(description), '' if index else '<meta name="robots" content="noindex, follow">\n', root, body, root, spanish_date(str(TODAY)), root)
 
 def write(path, content):
 	open('docs/' + path, 'w').write(content)
