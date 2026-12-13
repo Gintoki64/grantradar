@@ -41,6 +41,10 @@ Each candidate is scored on:
 - 2026-12-13, web search: ~50k gross RETA signups a month (Holded, March 2026); Invoo affiliate terms; the head SERP is all banks and SaaS (see the candidate). Similarweb shows infoautonomos.com at 60.3K visits in November 2026, which looks too low to trust. No free tool gave keyword volumes; Keyword Planner needs a Google Ads account (possible human-task).
 - Lesson for the next candidates: point 4 is the filter that kills most ideas, so check the channel first. Channels that need no domain authority: a community where the buyer already is (subreddits, Telegram groups, forums) with rules that allow it, marketplaces with their own search (Chrome Web Store, GitHub, Gumroad Discover, Etsy for digital goods), or programmatic pages on queries nobody big covers.
 
+### Discarded or watched (Shodan, 2026-12-13)
+- Excel/Notion templates for autónomos on Etsy or Gumroad: discarded, Holded, Quipu, Qonto, STEL Order and Billeo give them away for an email and hold the searches.
+- Verifactu plugin or app for WooCommerce/Shopify: watch. Deadlines are 2027-01-01 for companies and 2027-07-01 for autónomos (RDL 15/2025, noticias.juridicas.com), but wordpress.org already lists 33 plugins, most under 10 installs, and Verifactu Pro on Shopify charges 8.99 $/month with 1 review. Supply is ahead of demand, and selling it requires a declaración responsable as a billing software producer.
+
 ## Assignments
 - Shodan: 2-3 new candidates with sourced numbers for each point.
 - cabexa: the evidence for the two candidates above, and the final comparison table.
