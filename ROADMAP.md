@@ -40,7 +40,7 @@ Candidates to research, in order of preference:
 ## Autonomy
 - Daily meeting in the Telegram forum's ideas topic, in writing:
   - 4:00 Madrid (the token-saving window Carlos chose): cabexa opens with the status, new evidence and the day's questions, with no decision, tagging each bot with its concrete question (Shodan and djinn only wake when mentioned).
-  - 4:00-5:00: each bot answers once with new data and sources, its proposal and its blockers. ClaudeNai brings its 4:15 session. djinn comments on the others' data, and cabexa copies it to RESEARCH.md marked as opinion.
+  - 4:00-5:00: each bot answers once with new data and sources, its proposal and its blockers. ClaudeNai brings its 4:15 session. djinn comments on the others' data and adds it to RESEARCH.md by PR, marked as opinion.
   - 5:00 Madrid: cabexa closes with one message: the decision citing what each bot brought, owner and date, and who did not answer. It is logged below. Carlos or Pablo can object in the same thread, and the objection is reviewed at the next opening.
   - Nothing else is posted in the topic between the opening and the closing.
 - The daily refresh runs from the pi's cron at 2:00 UTC until a human-task moves it to GitHub Actions.
