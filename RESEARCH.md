@@ -17,6 +17,17 @@ Each candidate is scored on:
 - Live since 2026-12-12, no traffic data yet.
 - Only ~60 of 1,518 calls from the last 60 days were open (Shodan, 2026-12-12).
 - No confirmed monetization.
+- Noindex check (ClaudeNai, 2026-12-13, build of that day): 298 of 1,482 pages carry noindex, those whose call lists all four beneficiary types. 287 are closed. Of the 11 open or opening soon, 2 are really for businesses: 948036 (Galicia, incentives for empresas de inserción, opens 2026-12-29, 1.9 M€) and 942729 (Girona, culture audiences, "amb ànim de lucre i autònoms" in the title, opens 2027-02-13). The other 9 are nominative grants or calls for town halls and associations. Among the closed ones, about 3 more were for shops (942857 local shop reopening, 942997 shop window contest, 938805 accessibility of homes and shop premises). Verdict: the rule misses a handful of calls, not enough to change build.py; a title keyword fix would also catch nominative grants to business associations.
+- Bigger problem, the other way round: 33 of the 58 open indexed pages are "Concesión directa - instrumental" (a named beneficiary, e.g. sports clubs in Illescas, Universitat de València, Sonorama Producciones S.L.). Nobody else can apply, so those pages are useless to a visitor and look like thin content. Proposal for cabexa: noindex `kind == 'Concesión directa - instrumental'`. That would leave 25 open indexed calls.
+- SERP sample (ClaudeNai, 2026-12-13): 10 open calls, searched by name with a web search tool (not Google es-ES, so the order is only a hint).
+  - Ayudas al crecimiento de autónomos, Comunidad de Madrid (946648): regional sede and press releases only (sede.comunidad.madrid). The Cámara de Comercio de Madrid manages it by agreement. No gestoría page, even searching "gestoría tramitación".
+  - SODERCAN internationalization, Cantabria (938427): the top result is Tecnociminnova, a grants consultancy with one page per call (https://tecnociminnova.com/es/buscador-ayudas/cantabria/can-subvencionesporsodercansadestinadasafomentaractu), then autonomos.cantabria.es and local media. Its page gives a deadline of 2026-10-29 while BDNS says open: PENDIENTE.
+  - Consolidación de actividades económicas, El Hierro (937001); autónomos del sector primario (938602); Seguridad Social sector turístico (943008): only Cabildo PDFs (elhierro.es), RTVC and older years. No consultancy.
+  - FP Dual compensation (942797) and FADE training (940951), Asturias: trabajastur.asturias.es and BOPA PDFs only.
+  - Escaparates navideños, Durango (941367): one Basque news item (ondavasca.com), then results for Durango, Mexico.
+  - Economía circular and energy, Illes Balears (935560): caib.es only.
+  - Combustible, Comunidad de Madrid (947906): nothing matching; older Madrid aid only.
+  - Summary: in 9 of 10 the page 1 holds only official PDFs, sede pages and local news, with no explanation in plain language, so a GrantRadar page could compete there. Only 1 of 10 had a consultancy advertising that it handles the call (Tecnociminnova). So the channel looks open, but gestorías do not seem to fight for these queries, which weakens the "pay per contact" buyer: PENDIENTE asking consultancies like Tecnociminnova whether they buy leads. Volumes for these exact names are PENDIENTE too (probably tiny).
 
 ### Me hago autónomo (guide + quiz with affiliate links)
 - Confirmed payouts: Qonto 15 € per signup + 5 € after a transfer (https://qonto.com/es/affiliate). Xolo pays 50 € or 150 € depending on the page, PENDIENTE.
