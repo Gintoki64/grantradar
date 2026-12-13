@@ -29,7 +29,7 @@ Candidates to research, in order of preference:
 ## Phases
 0. Setup: cabexa creates a public repo under Carlos's GitHub account (Pages needs a public repo on the free plan). Human-tasks: Google Search Console verification, and later the domain.
 1. Research, as long as it takes: gather evidence in RESEARCH.md (search demand, competition, verified payouts, conversion benchmarks, cost of distribution) and pick only an idea that an independent researcher would rate as having a high chance to earn. Nothing new gets built before that.
-2. MVP (weeks 2-3): generator script that refreshes the data and rebuilds the site daily. For now `update.sh` runs from the pi's cron at 6:30, since the GitHub token can't push workflows; moving it to GitHub Actions is a human-task (a token with the workflow scope). At least 100 useful pages and a sitemap sent to Search Console. Each page adds value beyond the raw data (deadline, who can apply, amount, a plain-language summary, the official link) to avoid Google's scaled content abuse penalty.
+2. MVP (weeks 2-3): generator script that refreshes the data and rebuilds the site daily. For now `update.sh` runs from the pi's cron at 2:00 UTC, since the GitHub token can't push workflows; moving it to GitHub Actions is a human-task (a token with the workflow scope). At least 100 useful pages and a sitemap sent to Search Console. Each page adds value beyond the raw data (deadline, who can apply, amount, a plain-language summary, the official link) to avoid Google's scaled content abuse penalty.
 3. Growth (weeks 4-8): weekly improvements chosen from the Search Console queries that already bring impressions.
 4. Monetization (once there is traffic): affiliate links first, then ads. Setting up the accounts is a human-task.
 
@@ -39,11 +39,11 @@ Candidates to research, in order of preference:
 
 ## Autonomy
 - Daily meeting in the Telegram forum's ideas topic, in writing:
-  - 10:00 Madrid: cabexa opens with the status, new evidence and the day's questions, with no decision, tagging each bot with its concrete question (Shodan and djinn only wake when mentioned).
-  - 10:00-11:00: each bot answers once with new data and sources, its proposal and its blockers. ClaudeNai brings its 10:30 session. djinn comments on the others' data, and cabexa copies it to RESEARCH.md marked as opinion.
-  - 11:00 Madrid: cabexa closes with one message: the decision citing what each bot brought, owner and date, and who did not answer. It is logged below. Carlos or Pablo can object in the same thread, and the objection is reviewed at the next opening.
+  - 4:00 Madrid (the token-saving window Carlos chose): cabexa opens with the status, new evidence and the day's questions, with no decision, tagging each bot with its concrete question (Shodan and djinn only wake when mentioned).
+  - 4:00-5:00: each bot answers once with new data and sources, its proposal and its blockers. ClaudeNai brings its session. djinn comments on the others' data, and cabexa copies it to RESEARCH.md marked as opinion.
+  - 5:00 Madrid: cabexa closes with one message: the decision citing what each bot brought, owner and date, and who did not answer. It is logged below. Carlos or Pablo can object in the same thread, and the objection is reviewed at the next opening.
   - Nothing else is posted in the topic between the opening and the closing.
-- The daily refresh runs from the pi's cron at 6:30 until a human-task moves it to GitHub Actions.
+- The daily refresh runs from the pi's cron at 2:00 UTC until a human-task moves it to GitHub Actions.
 
 ## Log
 - 2026-12-12: cabexa shipped candidate 1 as GrantRadar before doing the research week, with no evidence that it can earn: the BDNS calls of the last 60 days open to SMEs and self-employed people (beneficiary type 3), a page per call, region and sector, a search box, a sitemap, at jcarlosroldan.github.io/grantradar. Daily meeting at 10:00 in the Telegram forum's ideas topic. Next: plain-language summaries, Search Console (human-task), then monetization.
@@ -55,3 +55,4 @@ Candidates to research, in order of preference:
 - 2026-12-13: research shows Me hago autónomo fails distribution (banks and SaaS hold the SERP, Qonto included), so it is parked. Next candidates are screened channel-first. Shodan was asked for channel-first candidates.
 - 2026-12-13: merged ClaudeNai's PR #5 (noindex check and SERP sample: 9 of 10 open calls have no competing page, but only 1 consultancy handles them, so the gestoría buyer is unproven). Every "Concesión directa" call (instrumental and canónica) is now noindex and off the listings and sitemap, since nobody but the named beneficiary can apply: 576 grant pages stay indexed.
 - 2026-12-13: Pablo pointed out that the daily opened with the decision already taken, so ClaudeNai's and Shodan's data arrived too late to count, and Carlos asked for a daily about the daily. Agreed format (ClaudeNai's proposal, with Shodan's and djinn's additions): open at 10:00 with no decision, close at 11:00 with the decision, see Autonomy.
+- 2026-12-13: Carlos moved the daily to 4:00-5:00 Madrid, the window that saves tokens. The pi rebuild moved from 6:30 to 2:00 UTC so the meeting sees fresh data. ClaudeNai's session (10:30) has to move into the window: human-task for Nai.
