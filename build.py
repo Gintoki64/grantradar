@@ -31,16 +31,16 @@ def main():
 		copy('font/' + name, 'docs/font/' + name)
 	copy('style.css', 'docs/style.css')
 	copy('filter.js', 'docs/filter.js')
-	listed = [grant for grant in grants if for_businesses(grant)]
+	listed = [grant for grant in grants if businesses_can_apply(grant)]
 	regions = group(listed, 'regions')
 	sectors = group(listed, 'sectors')
 	paths = ['']
 	write('index.html', page('Ayudas y subvenciones abiertas para autónomos y pymes', 'Las convocatorias de ayudas para autónomos y pymes con el plazo abierto, publicadas en la BDNS en los últimos %d días, con plazo, importe y enlace oficial, actualizadas cada día.' % DAYS, '', home(listed, regions, sectors)))
 	for grant in grants:
 		path = 'ayuda/%s.html' % grant['slug']
-		if for_businesses(grant):
+		if businesses_can_apply(grant):
 			paths.append(path)
-		write(path, page(grant['title'], describe(grant), '../', grant_body(grant), index=for_businesses(grant)))
+		write(path, page(grant['title'], describe(grant), '../', grant_body(grant), index=businesses_can_apply(grant)))
 	for folder, groups, label in (('region', regions, 'en %s'), ('sector', sectors, 'de %s')):
 		for name, members in groups.items():
 			paths.append('%s/%s.html' % (folder, slugify(name)))
@@ -124,8 +124,8 @@ def group(grants, field):
 			groups.setdefault(name, []).append(grant)
 	return dict(sorted(groups.items(), key=lambda item: -len(item[1])))
 
-def for_businesses(grant):
-	return not ALL_BENEFICIARIES <= set(grant['beneficiaries'])
+def businesses_can_apply(grant):
+	return not grant['kind'].startswith('Concesión directa') and not ALL_BENEFICIARIES <= set(grant['beneficiaries'])
 
 def is_listed_on_home(grant):
 	return grant['open'] or bool(grant['start']) and date.fromisoformat(grant['start'][:10]) > TODAY
