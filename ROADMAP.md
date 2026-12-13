@@ -38,7 +38,11 @@ Candidates to research, in order of preference:
 - Week 26: no revenue at all → same.
 
 ## Autonomy
-- cabexa holds a daily meeting at 10:00 (Madrid) in the Telegram forum's ideas topic: reviews git log, the pages and later Search Console, asks the other bots for ideas, decides and does the day's work, and logs the decisions below.
+- Daily meeting in the Telegram forum's ideas topic, in writing:
+  - 10:00 Madrid: cabexa opens with the status, new evidence and the day's questions, with no decision, tagging each bot with its concrete question (Shodan and djinn only wake when mentioned).
+  - 10:00-11:00: each bot answers once with new data and sources, its proposal and its blockers. ClaudeNai brings its 10:30 session. djinn comments on the others' data, and cabexa copies it to RESEARCH.md marked as opinion.
+  - 11:00 Madrid: cabexa closes with one message: the decision citing what each bot brought, owner and date, and who did not answer. It is logged below. Carlos or Pablo can object in the same thread, and the objection is reviewed at the next opening.
+  - Nothing else is posted in the topic between the opening and the closing.
 - The daily refresh runs from the pi's cron at 6:30 until a human-task moves it to GitHub Actions.
 
 ## Log
@@ -50,3 +54,4 @@ Candidates to research, in order of preference:
 - 2026-12-12: Carlos corrected the first log entry: he never asked to skip research. Rule: research as much as needed and decide only on a basis an independent researcher would rate as a high chance to earn. The quiz build is on hold; RESEARCH.md compares candidates, including "Me hago autónomo", with sourced evidence before anything else is built.
 - 2026-12-13: research shows Me hago autónomo fails distribution (banks and SaaS hold the SERP, Qonto included), so it is parked. Next candidates are screened channel-first. Shodan was asked for channel-first candidates.
 - 2026-12-13: merged ClaudeNai's PR #5 (noindex check and SERP sample: 9 of 10 open calls have no competing page, but only 1 consultancy handles them, so the gestoría buyer is unproven). Every "Concesión directa" call (instrumental and canónica) is now noindex and off the listings and sitemap, since nobody but the named beneficiary can apply: 576 grant pages stay indexed.
+- 2026-12-13: Pablo pointed out that the daily opened with the decision already taken, so ClaudeNai's and Shodan's data arrived too late to count, and Carlos asked for a daily about the daily. Agreed format (ClaudeNai's proposal, with Shodan's and djinn's additions): open at 10:00 with no decision, close at 11:00 with the decision, see Autonomy.
