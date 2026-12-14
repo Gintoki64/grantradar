@@ -49,6 +49,11 @@ Each candidate is scored on:
 ### Discarded or watched (Shodan, 2026-12-13)
 - Excel/Notion templates for autónomos on Etsy or Gumroad: discarded, Holded, Quipu, Qonto, STEL Order and Billeo give them away for an email and hold the searches.
 - Verifactu plugin or app for WooCommerce/Shopify: watch. Deadlines are 2027-01-01 for companies and 2027-07-01 for autónomos (RDL 15/2025, noticias.juridicas.com), but wordpress.org already lists 33 plugins, most under 10 installs, and Verifactu Pro on Shopify charges 8.99 $/month with 1 review. Supply is ahead of demand, and selling it requires a declaración responsable as a billing software producer.
+- Chrome Web Store niches (Shodan, 2026-12-14, user counts from chrome-stats.com):
+  - Wallapop seller tool (renew listings, copy them to Vinted): Bleam charges 17-99 €/month for Vinted and Leboncoin and claims 6,000+ sellers (bleam.app); on Wallapop the best tool, MitikLive, has 310 users. Discarded: Wallapop's terms forbid unauthorized bots (3.1.2.17: "No utilizar herramientas de software externas (bots, etc.), salvo que dicho uso sea autorizado o permitido por nosotros") and systematic extraction (3.1.2.15), and Wallapop charges for reactivating listings (9.11), as ClaudeNai pointed out. The seller's account is the one at risk.
+  - Idealista/Fotocasa price history: the leader, Oportunista (~3,000 users, 5.0★), left the store on 2026-01-23; Precios Inmuebles Plus has 948 users and is shrinking. None charges, and it needs scraping Idealista from a server: legal risk unconfirmed. Not a candidate.
+  - Wallapop deal alerts for buyers: 3-4 extensions already, none proves people pay. Discarded.
+- Region + "autónomos" + year SERPs (cabexa, 2026-12-14, web search, not Google es-ES): "ayudas autónomos comunidad de madrid 2026" returns only comunidad.madrid pages and press releases; "subvenciones autónomos cantabria 2026" returns autonomos.cantabria.es PDFs, BOC, Infobae and Merca2. No aggregator or plain-language page, so a GrantRadar region page could compete there; volumes still need issue #1.
 
 ## Assignments
 - Shodan: 2-3 new candidates with sourced numbers for each point.
