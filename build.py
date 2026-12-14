@@ -44,7 +44,7 @@ def main():
 	for folder, groups, label in (('region', regions, 'en %s'), ('sector', sectors, 'de %s')):
 		for name, members in groups.items():
 			paths.append('%s/%s.html' % (folder, slugify(name)))
-			write(paths[-1], page('Ayudas para autónomos y pymes %s en %d' % (label % name, TODAY.year), '%d convocatorias de ayudas para autónomos y pymes %s publicadas en la BDNS, con plazo e importe.' % (len(members), label % name), '../', listing('Ayudas %s en %d' % (label % name, TODAY.year), members, '../')))
+			write(paths[-1], page('Ayudas para autónomos y pymes %s %d' % (label % name, TODAY.year), '%d convocatorias de ayudas para autónomos y pymes %s publicadas en la BDNS, con plazo e importe.' % (len(members), label % name), '../', listing('Ayudas %s %d' % (label % name, TODAY.year), members, '../')))
 	write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s\n</urlset>\n' % '\n'.join('<url><loc>%s%s</loc><lastmod>%s</lastmod></url>' % (SITE, path, TODAY) for path in paths))
 	write('robots.txt', 'User-agent: *\nAllow: /\nSitemap: %ssitemap.xml\n' % SITE)
 	write('.nojekyll', '')
