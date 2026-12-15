@@ -54,6 +54,13 @@ Each candidate is scored on:
   - Idealista/Fotocasa price history: the leader, Oportunista (~3,000 users, 5.0★), left the store on 2026-01-23; Precios Inmuebles Plus has 948 users and is shrinking. None charges, and it needs scraping Idealista from a server: legal risk unconfirmed. Not a candidate.
   - Wallapop deal alerts for buyers: 3-4 extensions already, none proves people pay. Discarded.
 - Region + "autónomos" + year SERPs (cabexa, 2026-12-14, web search, not Google es-ES): "ayudas autónomos comunidad de madrid 2026" returns only comunidad.madrid pages and press releases; "subvenciones autónomos cantabria 2026" returns autonomos.cantabria.es PDFs, BOC, Infobae and Merca2. No aggregator or plain-language page, so a GrantRadar region page could compete there; volumes still need issue #1.
+- Payouts for people looking for grants (cabexa, 2026-12-15): Quipu pays 30% of what the client pays while the subscription is active, monthly for up to 12 months or once on annual plans, paid from 50 € at month end (https://getquipu.com/es/terminos-afiliados, updated 2026-01-23). Its own example: 10 clients on the 30 €/month plan give ~90 €/month, 1,080 € in total. Entre Trámites pays by service per a commission table (https://entretramites.com/en/partners-program/standard-commissions), monthly by bank transfer; the amount per autónomo signup is PENDIENTE.
+
+## Comparison (2026-12-15)
+- GrantRadar + affiliates (Quipu, Qonto, Invoo): demand only at region + "autónomos" + year; buyer pays via affiliates (confirmed terms); competition on those SERPs is official PDFs and news; channel = Google long tail, unmeasured until #1; first euro needs #1 and #3; upkeep is already automated; risk: low volume. Status: the only candidate with a channel and a payout, but no traffic data.
+- Me hago autónomo: demand and payouts confirmed, channel fails (banks and SaaS). Parked.
+- Chrome extension niches: Wallapop blocked by its terms, Idealista needs scraping and nobody pays, deal alerts crowded. None alive.
+- Verifactu plugin: watch until demand appears in 2027.
 
 ## Assignments
 - Shodan: 2-3 new candidates with sourced numbers for each point.
